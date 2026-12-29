@@ -1,5 +1,5 @@
 ## Summary
-Describe the change and motivation.
+Describe the change and its motivation.
 
 ## Related issue
 Closes #
@@ -20,4 +20,4 @@ Closes #
 - [ ] No secrets or private data added
 
 ## Risks and rollback
-Describe risks, migrations, hardware compatibility and rollback.
+Describe risks, migration requirements, hardware compatibility, and rollback plan.

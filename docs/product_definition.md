@@ -3,34 +3,50 @@
 ## Vision
 Help people and growers keep plants healthy through understandable monitoring and safe, increasingly autonomous care.
 
-## Users
-Home and balcony plant owners; hobby growers; and, in a later tier, nursery and greenhouse operators. Home and commercial environments have different reliability, installation, support, and compliance requirements.
+## Users and use environments
+- Home and balcony plant owners managing a small collection.
+- Hobby growers who want consistent monitoring and care records.
+- Nursery and greenhouse operators (later product tier) managing larger collections and zones.
+
+Home and commercial environments have different reliability, installation, support, and compliance requirements. They should not be treated as one undifferentiated market.
 
 ## Problem hypothesis
-People may not know whether a plant needs water, whether growing conditions are suitable, or whether a visible symptom warrants action. Generic thresholds and schedules can be wrong because needs depend on species, substrate, pot geometry, growth stage, climate, and recent conditions. This is a hypothesis to validate through interviews and field trials, not a proven market fact.
+People may not know whether a plant needs water, whether its growing conditions are suitable, or whether a visible symptom warrants action. Manual schedules and generic thresholds can be wrong because needs depend on species, substrate, pot geometry, growth stage, climate, and recent conditions.
 
-## MVP journey
+This is a product hypothesis to validate through interviews and field trials, not a proven market fact.
+
+## Core value proposition
+RootIQ combines plant context, measured conditions, care history, and conservative automation to help users make better decisions and reduce avoidable care mistakes.
+
+## MVP user journey
 1. Add a plant; identify it or select it manually.
 2. Assign a pot, sensor, and irrigation zone.
 3. Review its care profile and data-quality warnings.
-4. Calibrate readings for the pot/substrate.
-5. Monitor conditions and trends.
+4. Calibrate sensor readings for the pot/substrate.
+5. Monitor live conditions and trends.
 6. Receive an explanation and recommendation.
 7. Enable automatic watering only after a supervised validation period.
-8. Inspect event history and override automation at any time.
+8. Inspect the event history and override automation at any time.
 
-## MVP goals
-- Prototype capacity: 5–20 pots, after validating one pot first.
-- Plant identity stores source/confidence and allows user correction.
-- Per-pot or carefully justified per-zone monitoring/control.
-- Sensor history, health status, care guidance and explainable decisions.
-- Safe, bounded irrigation with manual override and local interlocks.
+## Non-goals for MVP
+- Guaranteed species/variety identification.
+- Guaranteed disease diagnosis from a photograph.
+- Fully autonomous fertilizer/pesticide treatment.
+- Life-critical or unattended commercial operation.
+- Dependence on a remote service for emergency shutoff.
 
-## Non-goals
-Guaranteed species/variety identification; guaranteed disease diagnosis; autonomous fertilizer/pesticide treatment; unattended commercial operation without validation; dependence on remote cloud for emergency shutoff.
-
-## Assumptions to validate
-The initial target retail price discussed is ₹1,500–3,000, but this is not yet a costed or feasible price promise. Build a bill of materials including assembly, shipping, warranty, support, taxes and cloud costs. India is an initial research market; care profiles must account for local climate and water conditions.
+## Product constraints and assumptions
+- Prototype capacity: 5–20 pots, with independently measurable pots or carefully designed zones.
+- Initial target retail price discussed: ₹1,500–3,000. This is an unvalidated target, not a costed or feasible price promise. A bill of materials, assembly, shipping, warranty, support, taxes, and cloud costs must be modelled.
+- Initial geography: India is a target research market; environmental profiles must account for local climate and water conditions.
+- Plant-care rules require credible sources, context, and expert review before being treated as safe defaults.
 
 ## Success measures
-Sensor completeness and calibration error; detection of disconnected/stuck sensors; repeatability and volume error of watering; unintended actuation (target zero in validation); plant outcomes versus manual-care baseline; user comprehension; setup/maintenance burden; and cost per monitored pot.
+MVP success is measured by:
+- Sensor data completeness and calibration error.
+- Correct detection of disconnected, stuck, or implausible sensors.
+- Watering delivery repeatability and measured volume error.
+- Unintended actuation rate (target: zero in validation).
+- Plant outcomes versus a documented manual-care baseline.
+- User comprehension of recommendation explanations.
+- Setup time, maintenance burden, and cost per monitored pot.

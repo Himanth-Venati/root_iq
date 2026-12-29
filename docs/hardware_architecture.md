@@ -1,28 +1,44 @@
 # Hardware and edge architecture
 
-## Prototype
-Start with one independently controlled pot. Expand to 5–20 only after measurement and actuation are repeatable. Each pot needs independent sensing/control or an explicitly justified irrigation zone.
+## Prototype scope
+Start with one independently controlled pot and expand to 5–20 only after measurement and actuation are repeatable. A shared reservoir may be practical, but each pot needs a validated delivery method and either an independent sensor/control channel or an explicitly justified zone.
 
 ## Candidate components (not a final BOM)
-ESP32 board; capacitive soil-moisture sensor validated for substrate; air temperature/relative humidity sensor; light sensor; reservoir-level sensor; low-voltage pump and tubing; check valve/manifold; flow measurement or calibrated delivery test; protected MOSFET/driver; separate pump/logic power; physical master switch and manual shutoff; leak sensor/tray where useful.
+- ESP32 development board.
+- Capacitive soil-moisture sensor(s), selected for substrate compatibility and tested against gravimetric measurements.
+- Air temperature/relative humidity sensor.
+- Ambient light sensor.
+- Reservoir level sensor.
+- Peristaltic pump or suitable low-voltage pump, tubing, check valve and distribution manifold.
+- Flow measurement or calibrated delivery test.
+- MOSFET/driver with appropriate protection; separate power design for pump and logic.
+- Physical master power switch and manual shutoff.
+- Leak tray/sensor where applicable.
 
-Verify repeatability, corrosion, safe voltage/current, availability, enclosure and calibration drift. Do not select on price alone.
+Do not choose components on price alone. Verify operating range, repeatability, corrosion behavior, safe voltage/current, availability, enclosure and calibration drift.
 
 ## Safety design
-- Default actuator OFF on boot, reset, watchdog, brownout, invalid config, sensor fault or loss of control heartbeat.
-- Enforce local maximum continuous runtime, daily volume, and cooldown.
-- Low reservoir and leak conditions inhibit/stop pumping.
-- Manual stop overrides software requests.
-- Commands carry unique IDs, expiry, allowed actuator and bounded duration/volume.
-- Pump disabled during firmware update/self-test.
-- Record requested and measured delivery; mismatch becomes a fault.
-- Protect/fuse pump power and use suitable enclosure.
+- Default actuator state is OFF on boot, reset, watchdog event, brownout, invalid configuration, sensor fault, or loss of control heartbeat.
+- Hard maximum continuous run time and maximum daily volume are enforced locally.
+- Cooldown and minimum interval between watering events.
+- Reservoir-low and leak conditions inhibit pumping.
+- Manual stop must override all software requests.
+- No pump operation during firmware update or self-test.
+- Commands carry unique IDs, expiry, allowed actuator, and bounded duration/volume.
+- Record requested and measured delivery; treat mismatch as a fault.
+- Separate and protect pump power; use suitable fusing and enclosure.
 - Review electrical safety before leaving any prototype unattended.
 
 ## Sensor validation
-For each sensor model/substrate, record raw readings across dry-to-wet conditions, compare with repeatable reference, repeat across pots/packing density/temperature, estimate calibration curve/repeatability/hysteresis/drift, define invalid states, and version calibration metadata.
+For each sensor model and substrate:
+1. Record raw readings across dry-to-wet conditions.
+2. Compare against a repeatable reference method.
+3. Repeat across multiple pots, packing densities and temperatures.
+4. Estimate calibration curve, repeatability, hysteresis and drift.
+5. Define invalid/out-of-range states.
+6. Store calibration metadata and version.
 
-A raw soil sensor percentage is not universal soil-water percentage. Use context-specific calibration.
+A raw soil sensor percentage is not a universal soil-water percentage. Use calibrated, context-specific thresholds or a more appropriate substrate model.
 
 ## Expansion
-For commercial installation evaluate zone flow/pressure, pipe length, fault isolation, serviceability, ingress protection and maintenance. Obtain qualified review for mains-powered installations.
+Prefer per-pot control at low counts. For commercial installations, evaluate zone flow, pressure, pipe lengths, fault isolation, serviceability, ingress protection and maintenance. Obtain qualified review for mains-powered installations.

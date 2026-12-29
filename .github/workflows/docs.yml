@@ -1,0 +1,29 @@
+name: Documentation checks
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  markdown:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check Markdown whitespace and final newlines
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+          errors=[]
+          for p in Path(".").rglob("*.md"):
+              if any(x in {".git","node_modules"} for x in p.parts): continue
+              content=p.read_text(encoding="utf-8")
+              if content and not content.endswith("\n"): errors.append(f"{p}: missing final newline")
+              for n,line in enumerate(content.splitlines(),1):
+                  if line.rstrip()!=line: errors.append(f"{p}:{n}: trailing whitespace")
+          if errors:
+              print("\n".join(errors)); raise SystemExit(1)
+          print("Markdown hygiene checks passed.")
+          PY

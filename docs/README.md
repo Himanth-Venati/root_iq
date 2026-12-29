@@ -1,5 +1,14 @@
 # RootIQ documentation
 
-Start with the [product definition](product_definition.md), [requirements](requirements.md), [architecture](architecture.md), [hardware architecture](hardware_architecture.md), [AI strategy](ai_strategy.md), [safety](safety.md), [security](security.md), [roadmap](roadmap.md), and [verification plan](verification.md).
+Start here:
+1. [Product definition](product_definition.md)
+2. [Requirements](requirements.md)
+3. [System architecture](architecture.md)
+4. [Hardware and edge architecture](hardware_architecture.md)
+5. [AI and data strategy](ai_strategy.md)
+6. [Safety and risk controls](safety.md)
+7. [Security and privacy](security.md)
+8. [Roadmap](roadmap.md)
+9. [Verification strategy](verification.md)
 
-Record material engineering decisions in `adr/`. Research claims and plant-care recommendations must include source, publication/update date, applicability, and confidence.
+Engineering decisions are recorded in [ADRs](adr/). Research claims and plant-care recommendations must include source, publication/update date, applicability, and confidence. Do not treat unsourced internet advice as validated agronomic guidance.
