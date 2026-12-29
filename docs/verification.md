@@ -1,21 +1,20 @@
 # Verification and validation plan
 
 ## Test layers
-- Unit: validation, rules, bounds, calibration transforms and state transitions.
-- Integration: API/database, MQTT payload processing and idempotency.
-- Hardware-in-loop: boot, reset, brownout, sensor disconnect, pump driver failure, stuck relay and network loss.
-- Environmental: temperature, humidity, sensor drift and water ingress as applicable.
+- Unit tests: validation, rules, bounds, calibration transforms, state transitions.
+- Integration tests: API/database, MQTT payload processing, idempotency.
+- Hardware-in-loop: boot, reset, brownout, sensor disconnect, pump driver failure, stuck relay, network loss.
+- Environmental tests: temperature, humidity, sensor drift, splash/water ingress as applicable.
 - Field trials: controlled comparison with documented manual care.
-- Security: authentication, topic ACLs, replay, expired commands, secret exposure and dependency scanning.
+- Security tests: authentication, topic ACLs, replay, expired commands, secret exposure, dependency scanning.
 
 ## Minimum irrigation test matrix
-
 | Scenario | Expected behavior |
 |---|---|
 | Boot/reboot | Actuator remains OFF |
 | Sensor missing/implausible | Inhibit automatic watering |
 | Reservoir low | Pump inhibited and alert created |
-| Leak detected | Pump stops and fault is latched |
+| Leak detected | Pump stops and latches fault |
 | Command expired/replayed | Reject command |
 | Maximum runtime reached | Stop locally |
 | Daily volume limit reached | Reject further watering |
@@ -24,4 +23,8 @@
 | Firmware update | Actuator disabled throughout |
 
 ## Release gates
-Tests pass on supported Python versions; static checks/dependency audit pass; firmware artifacts are versioned/reproducible before firmware releases are enabled; no secrets/private images in artifacts; notes identify changes, known issues and hardware compatibility.
+- Tests pass on supported Python versions.
+- Static checks and dependency audit pass.
+- Firmware artifacts are versioned and reproducible before firmware releases are enabled.
+- No secrets or personal plant images in build artifacts.
+- Release notes identify changes, known issues and any hardware compatibility changes.

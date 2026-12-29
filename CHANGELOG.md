@@ -1,6 +1,6 @@
 # Changelog
 
-All notable changes to RootIQ will be documented here.
+All notable changes to RootIQ are documented here.
 
 The project follows [Semantic Versioning](https://semver.org/). Unreleased changes are tracked under `[Unreleased]`.
 
