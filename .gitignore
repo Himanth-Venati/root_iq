@@ -1,3 +1,4 @@
+# Python
 __pycache__/
 *.py[cod]
 .pytest_cache/
@@ -13,17 +14,27 @@ htmlcov/
 dist/
 build/
 *.egg-info/
+
+# Node
 node_modules/
 .npm/
+dist/
 .vite/
+
+# Firmware/build
 .pio/
+build/
 *.bin
 *.elf
 *.map
+
+# IDE / OS
 .vscode/
 .idea/
 .DS_Store
 Thumbs.db
+
+# Data and secrets
 data/raw/
 datasets/private/
 *.pem

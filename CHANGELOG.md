@@ -1,7 +1,9 @@
 # Changelog
 
-All notable changes to RootIQ are documented here. The project follows [Semantic Versioning](https://semver.org/).
+All notable changes to RootIQ will be documented here.
+
+The project follows [Semantic Versioning](https://semver.org/). Unreleased changes are tracked under `[Unreleased]`.
 
 ## [Unreleased]
 - Establish initial product, architecture, safety, security and verification documentation.
-- Add CI, documentation checks, release automation and contribution templates.
+- Add CI, release automation and repository contribution templates.
