@@ -1,7 +1,9 @@
 # Security Policy
 
-Do not disclose vulnerabilities in public issues. Contact the repository owner privately through GitHub's repository security advisory/reporting feature. Include affected component, impact, reproduction steps and suggested mitigation.
+## Reporting a vulnerability
+Please do not disclose security vulnerabilities in public issues. Contact the repository owner privately through GitHub's repository security advisory/reporting feature. Include affected component, impact, reproduction steps and a suggested mitigation where possible.
 
-Scope: device provisioning, MQTT access, API authentication/authorization, actuator command handling, firmware updates, dashboard sessions, data storage and CI/CD supply chain.
+## Scope
+Device provisioning, MQTT access, API authentication/authorization, actuator command handling, firmware update, dashboard sessions, data storage and CI/CD supply chain are in scope.
 
-Do not test devices or data you do not own or have explicit permission to assess.
+Do not test against devices or data you do not own or have explicit permission to assess.

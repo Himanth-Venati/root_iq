@@ -1,23 +1,36 @@
 # Product safety and hazard controls
 
-Initial engineering checklist only; not a formal safety certification.
+This document is an initial engineering checklist, not a formal safety certification.
 
-## Hazards
-Overwatering/underwatering; pump stuck ON; valve stuck open; siphoning, leakage or overflow; dry-run pump damage; sensor drift/disconnection/corrosion; wrong identification/care profile; network outage, clock error, replayed/duplicate command; firmware fault/update; electrical shock, short circuit, fire or water ingress.
+## Main hazards
+- Overwatering, underwatering, root damage or plant loss.
+- Pump stuck ON, valve stuck open, siphoning, leakage or reservoir overflow.
+- Dry-run pump damage and overheating.
+- Sensor drift, disconnection, corrosion or implausible readings.
+- Wrong plant identification or inappropriate care profile.
+- Network outage, clock error, replayed/stale command or duplicate execution.
+- Firmware bug or unsafe update.
+- Electrical shock, short circuit, fire or water ingress.
 
 ## Mandatory controls before automatic irrigation
-- Local fail-safe OFF behavior and manual physical shutoff.
-- Per-run and per-day limits, cooldown and command expiry.
+- Local fail-safe OFF behavior.
+- Manual physical shutoff and app stop.
+- Per-run and per-day limits.
+- Cooldown and command expiry.
 - Reservoir and leak interlocks.
 - Sensor plausibility checks and fault state.
 - Calibrated delivery measurement.
 - Safe state after reboot and firmware update.
-- Event log, visible fault alert and supervised soak testing.
+- Event log and visible fault alert.
+- Supervised soak testing before unattended use.
 
 ## Operating modes
 - **Observe:** sensors only; no actuation.
-- **Recommend:** explanation; user waters manually.
-- **Supervised:** user confirms each bounded watering.
+- **Recommend:** generate explanation; user waters manually.
+- **Supervised:** user confirms each watering; bounded run.
 - **Automatic:** enabled only after validation; local constraints always enforced.
 
-Uncertain identity, missing/stale telemetry, sensor fault, or unresolved equipment fault must inhibit automatic watering based solely on model output. Changes to actuator firmware, bounds, rules or pump hardware require regression tests and updated hazard review.
+A plant with uncertain identity, missing telemetry, sensor fault, stale data, or unresolved equipment fault must not receive automatic watering based solely on a model output.
+
+## Change control
+Changes to actuator firmware, bounds, rules or pump hardware require regression tests and an updated hazard review. Do not weaken interlocks to make a demo work.
