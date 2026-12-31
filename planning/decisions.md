@@ -16,17 +16,19 @@
 
 ## 2026-12-31 — Confirmed product direction
 - Markets: consumer/home and commercial growers; global launch ambition.
-- Capacity: target up to 20 plants; prototype validation begins with one pot.
-- Target price: ₹3,000, subject to BOM and unit-economics validation.
+- Capacity: 3-plant starter kit, modularly expandable to 20 plants; prototype validation begins with one pot.
+- Target price: ₹3,000 for the 3-plant starter kit, subject to BOM and unit-economics validation.
 - Automation: full monitoring and autonomous care as a staged long-term ambition; safety gates remain mandatory.
 - Connectivity: hybrid, with local/offline safe operation.
 - Power: solar preferred; panel/battery sizing and low-sun behavior require testing.
 - Interfaces: mobile and web.
-- Open points: definition of base kit vs 20-plant kit, solar inclusion, supported plant/climate scope, cloud/subscription model.
+- Open points: solar inclusion in starter kit, supported plant/climate scope, cloud/subscription model and expansion-module pricing.
 - Detailed record: [product decisions](../docs/product_decisions.md).
 
-## 2026-12-31 — Starter-kit pricing scope
-- Decision: ₹3,000 is the target price for the RootIQ starter kit, not the complete 20-plant system.
-- Product direction: design the starter kit to expand modularly toward 20 plants.
-- Still open: number of plants supported out of the box, cost and price of expansion modules, and whether solar hardware is included in the starter kit.
-- Rationale: preserve an accessible entry price while allowing capacity to grow without replacing the core controller.
+## 2026-12-31 — Starter-kit configuration
+- Decision: the RootIQ starter kit supports 3 plants out of the box.
+- Decision: the system should expand modularly to a maximum target capacity of 20 plants.
+- Price target: ₹3,000 for the 3-plant starter kit; this remains subject to BOM and unit-economics validation.
+- Design implication: expansion should preserve the core controller and add capacity through modular hardware.
+- Still open: exact expansion-module design and pricing, and whether solar hardware is included in the starter kit.
+- Rationale: offer an accessible initial kit while allowing users to scale without replacing the core system.
