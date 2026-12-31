@@ -56,8 +56,8 @@ Plant-care knowledge must be climate- and context-aware rather than assuming one
 - [ ] Create a global regulatory and localisation research checklist.
 
 ## Open decisions
-- Whether ₹3,000 is a base-kit target, an all-in 20-plant kit target, or an aspirational entry price.
-- Whether the first sellable SKU is a 5-pot kit expandable to 20, or a 20-pot kit.
+- Confirmed: ₹3,000 is the target price for a starter kit, designed to expand toward 20 plants. The starter-kit plant count and expansion-module pricing still need to be defined.
+- Starter-kit architecture: begin with a lower-cost starter kit expandable to 20 plants; exact included plant count and expansion pricing remain open.
 - Whether solar is included in every kit or offered as an optional power module.
 - Which initial plant families and climate regions are supported at launch.
 - Subscription/cloud pricing and offline feature set.
