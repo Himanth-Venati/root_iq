@@ -24,3 +24,9 @@
 - Interfaces: mobile and web.
 - Open points: definition of base kit vs 20-plant kit, solar inclusion, supported plant/climate scope, cloud/subscription model.
 - Detailed record: [product decisions](../docs/product_decisions.md).
+
+## 2026-12-31 — Starter-kit pricing scope
+- Decision: ₹3,000 is the target price for the RootIQ starter kit, not the complete 20-plant system.
+- Product direction: design the starter kit to expand modularly toward 20 plants.
+- Still open: number of plants supported out of the box, cost and price of expansion modules, and whether solar hardware is included in the starter kit.
+- Rationale: preserve an accessible entry price while allowing capacity to grow without replacing the core controller.
