@@ -180,3 +180,62 @@ Compare at least three supplier options for critical components where practical.
 4. Write a calibration and logging script.
 5. Measure power draw before sizing solar and battery components.
 6. Obtain supplier quotes and prepare the first BOM spreadsheet.
+
+## 13. First component shortlist — prototype candidates
+
+This is a procurement shortlist for bench evaluation, not an approved production BOM. Marketplace listings and prices are indicative and must be rechecked before purchase.
+
+| Function | Candidate | Initial quantity | Decision |
+|---|---|---:|---|
+| Main controller | ESP32 DevKitC / ESP32-WROOM development board | 1 | Candidate for first bench prototype |
+| Pot moisture | Capacitive analogue probe, preferably a documented/reputable model | 3 | Buy samples from at least two suppliers and compare |
+| Ambient temperature/RH | SHT31 breakout | 1 | Preferred shared ambient sensor candidate |
+| Ambient light | BH1750 breakout | 1 | Candidate for shared lux measurement |
+| External ADC | ADS1115 4-channel module | 0 initially | Optional test instrument/alternative if ESP32 ADC performance is inadequate |
+
+### Why this combination
+
+- ESP32 provides Wi-Fi and sufficient digital interfaces for the initial prototype.
+- The three moisture probes are analogue, so the prototype needs three independent analogue input channels.
+- SHT31 and BH1750 use I²C and can share the same I²C bus if their addresses and breakout-board voltage levels are compatible.
+- Do not add an ADS1115 automatically. First test the ESP32 ADC using ADC1 channels. Add an external ADC only if measured accuracy, noise or repeatability requires it.
+- On the classic ESP32, ADC2 is shared with Wi-Fi and can be unavailable while Wi-Fi is active. Prefer ADC1 for analogue moisture readings. Confirm the exact pin mapping against the selected board revision and current Espressif documentation.
+
+### Prototype pin plan (classic ESP32 DevKitC only)
+
+| Signal | Proposed GPIO | Notes |
+|---|---:|---|
+| Moisture channel 1 | GPIO32 / ADC1 | Analogue input |
+| Moisture channel 2 | GPIO33 / ADC1 | Analogue input |
+| Moisture channel 3 | GPIO34 / ADC1 | Input-only pin; suitable for analogue input |
+| I²C SDA | GPIO21 | Shared SHT31 + BH1750 bus |
+| I²C SCL | GPIO22 | Shared SHT31 + BH1750 bus |
+| Future status LED | GPIO25 | Reserve; check board-specific conflicts |
+
+This is a proposed pin map, not a wiring instruction for every ESP32 variant. Verify the selected board schematic, input voltage limits and ADC attenuation. Never apply a 5 V sensor output directly to an ESP32 GPIO. Keep analogue sensor outputs within the MCU's permitted input range.
+
+### First purchasing approach
+
+1. Buy one ESP32 board, one SHT31, one BH1750 and three moisture probes for a bench prototype.
+2. If budget permits, buy two additional moisture probe models for comparison rather than ordering many units of an unvalidated probe.
+3. Use a regulated USB supply for the bench prototype; do not buy solar/battery hardware until load measurements exist.
+4. Use jumper wires/breadboard for initial bring-up, then move to screw terminals or locking connectors for repeatable tests.
+5. Keep the pump, relay/MOSFET driver and water hardware out of this first procurement.
+
+## 14. First firmware/software bring-up sequence
+
+1. Confirm board identity, USB serial connection and firmware flashing.
+2. Read each moisture probe separately and print raw ADC readings.
+3. Confirm readings remain available while Wi-Fi is enabled; use ADC1 channels.
+4. Read SHT31 temperature and relative humidity over I²C.
+5. Read BH1750 lux over the same I²C bus.
+6. Add timestamps, channel identifiers, units and quality flags to a structured serial log.
+7. Disconnect each probe in turn and verify fault detection and isolation.
+8. Save test runs with substrate, pot, probe model and calibration notes.
+9. Only after stable local readings, add MQTT/backend telemetry.
+
+### Engineering references
+
+- Espressif ESP-IDF ADC documentation: https://docs.espressif.com/projects/esp-idf/en/stable/esp32/api-reference/peripherals/adc/index.html
+- Espressif ESP32 hardware design guidelines: https://docs.espressif.com/projects/esp-hardware-design-guidelines/en/latest/esp32/schematic-checklist.html
+
