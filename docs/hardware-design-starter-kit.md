@@ -239,3 +239,52 @@ This is a proposed pin map, not a wiring instruction for every ESP32 variant. Ve
 - Espressif ESP-IDF ADC documentation: https://docs.espressif.com/projects/esp-idf/en/stable/esp32/api-reference/peripherals/adc/index.html
 - Espressif ESP32 hardware design guidelines: https://docs.espressif.com/projects/esp-hardware-design-guidelines/en/latest/esp32/schematic-checklist.html
 
+
+## 15. Germany prototype sourcing plan (January 2027)
+
+**Scope:** monitoring-only bench prototype for three pots. Prices below are indicative listing prices observed during research, not quotations or guaranteed stock. Recheck VAT, shipping, connector variants and delivery at checkout.
+
+### Recommended first basket
+
+| Item | Suggested source / candidate | Qty | Observed unit price | Indicative subtotal |
+|---|---|---:|---:|---:|
+| ESP32 NodeMCU WROOM32 development board | BerryBase, NMCU-ESP32 | 1 | €6.80 | €6.80 |
+| Capacitive analogue moisture probe | BerryBase, CAP-SHYG | 3 | €2.60 | €7.80 |
+| Shared temperature/RH sensor | seeed Grove SHT31 at BerryBase | 1 | €11.90 | €11.90 |
+| Ambient light sensor | BerryBase GY-302 / BH1750 | 1 | €2.40 | €2.40 |
+| Jumper wires | Funduino listing | 1 set | €2.22 | €2.22 |
+| **Indicative base subtotal** | | | | **€31.12** |
+
+Optional:
+- ADS1115 4-channel ADC module: BerryBase listing €5.60. Do not buy initially unless ADC test results justify it.
+- Breadboard, USB data cable, headers, small screw terminals and a stable USB supply: check what is already available in the lab/home; obtain separately if needed.
+
+A higher-confidence moisture comparison sample is the DFRobot SEN0308 waterproof capacitive probe listed by Farnell Germany at €15.35 incl. VAT, but the page showed a long lead time and delivery date in the future. Treat it as a comparison candidate, not a required first-basket item. A DFRobot SEN0193 listing at BerryBase showed €5.90 but was marked unavailable when checked. Stock and lead times can change.
+
+### Supplier links
+- BerryBase ESP32 NodeMCU board: https://www.berrybase.de/esp32-nodemcu-development-board
+- BerryBase sensors and modules (CAP-SHYG, BH1750, ADS1115): https://www.berrybase.de/sensoren-module/
+- BerryBase seeed Grove SHT31: https://www.berrybase.de/en/sensors-modules?p=19
+- Funduino jumper wire listing: https://www.funduinoshop.com/
+- Farnell Germany DFRobot SEN0308: https://de.farnell.com/en-DE/dfrobot/sen0308/analogue-waterproof-soil-moisture/dp/3769915
+
+### Buying rules
+1. Order only one ESP32 board, one ambient sensor of each type, and three moisture probes for the first bench build.
+2. Prefer a single supplier where practical to reduce shipping charges; BerryBase appears to cover most of the initial basket.
+3. Before checkout, confirm the moisture probe is an analogue capacitive type with a documented supply/output range compatible with 3.3 V ADC measurement. Do not assume every generic probe has the same pinout or output voltage.
+4. Confirm the SHT31 Grove board includes the connector/cable needed, or add the correct Grove cable.
+5. Use USB power for the first tests. Do not purchase solar panels, lithium cells, chargers, pumps or relay boards yet.
+6. Keep receipts, part numbers, supplier, purchase date and datasheet URL in the BOM record.
+
+### Budget interpretation
+The observed base subtotal is approximately €31.12 before shipping and any missing prototyping accessories. This is a one-off German prototype basket, not the manufacturing cost of RootIQ and not directly comparable to the ₹3,000 Indian retail target. Production BOM, assembly, taxes, distribution, warranty and support need a separate model.
+
+### Pre-checkout checklist
+- [ ] Verify current price and stock for each exact listing.
+- [ ] Confirm the ESP32 board uses the classic ESP32-WROOM-32 variant if using the GPIO32/33/34 pin proposal in this document.
+- [ ] Confirm the moisture probes' output never exceeds the ESP32 ADC input limit; measure with a multimeter before connecting.
+- [ ] Confirm the SHT31 and BH1750 operate at 3.3 V logic and have compatible I²C addresses.
+- [ ] Confirm required cables, headers and USB data cable are included or available.
+- [ ] Compare total basket plus shipping across suppliers.
+- [ ] Do not buy actuation or solar hardware in this first order.
+
