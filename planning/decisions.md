@@ -32,3 +32,12 @@
 - Rationale: protect user data, avoid recurring cloud costs and keep plant care reliable during internet outages.
 - Status: confirmed product requirement; implementation and hardware feasibility to be validated.
 - Detailed records: [product decisions](../docs/product_decisions.md), [software development plan](../docs/software-development-plan.md).
+
+## 2027-01-02 — Affordable hardware and optional expansion business model
+- Direction: target an affordable one-time purchase for the three-plant starter kit, with useful core monitoring and local app/web access included.
+- The ₹3,000 target remains an unvalidated ambition. Do not freeze price, claim profitability or compromise reliability before a complete BOM and unit-economics model are available.
+- Potential revenue streams to validate: expansion sensors/modules, optional irrigation add-ons after safety validation, higher-capacity commercial installations, setup/support and optional advanced analytics.
+- No mandatory cloud subscription or paid cloud storage for core product functionality.
+- Do not assume a loss-leading hardware model or customer willingness to pay for premium services without market validation.
+- Status: product/business-model hypothesis to validate through customer interviews, competitor research and cost modelling.
+- Detailed record: [product decisions](../docs/product_decisions.md).
