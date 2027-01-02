@@ -6,7 +6,7 @@ The first software increment is a small FastAPI vertical slice:
 - Plant registry (create/list/get).
 - Telemetry ingestion and per-plant history.
 - SQLAlchemy 2.0 persistence.
-- SQLite by default for local development; PostgreSQL through `ROOTIQ_DATABASE_URL`.
+- SQLite by default for local development; PostgreSQL through `ROOTIQ_DATABASE_URL` when the optional `postgres` extra is installed.
 
 ## Run locally
 
@@ -20,6 +20,8 @@ python -m venv .venv
 # macOS/Linux:
 # source .venv/bin/activate
 pip install -e ".[dev]"
+# Optional: add the PostgreSQL driver when using PostgreSQL
+# pip install -e ".[dev,postgres]"
 uvicorn app.main:app --reload
 ```
 
