@@ -52,10 +52,26 @@ The product should have one integrated RootIQ local system: an ESP32-class contr
 
 The internet is a connection path, not the system of record. Remote access should use a secure customer-controlled VPN where practical. Do not introduce cloud infrastructure simply to make the app and dashboard work.
 
+## Commercial model direction
+
+RootIQ should initially aim for an affordable one-time hardware purchase with useful core functionality included. The ₹3,000 three-plant starter-kit price remains an ambition to validate, not a committed market price or proof of viable margins.
+
+Potential revenue streams to investigate:
+- Starter-kit hardware sales.
+- Optional expansion sensors, plant modules and accessories.
+- Optional irrigation add-ons after safety validation.
+- Higher-capacity or commercial installations, including setup and support.
+- Optional premium software capabilities such as advanced analytics or multi-site management, provided the basic product remains useful without a subscription.
+
+Do not make cloud storage, basic monitoring, local history or local app access dependent on a recurring subscription. Do not assume customers will pay for optional services until demand is validated. Avoid a loss-leading hardware strategy that depends on mandatory cloud subscriptions to recover costs.
+
 ## Important feasibility questions
 
 ### ₹3,000 starter-kit target
 ₹3,000 is the target retail price for the 3-plant starter kit, not the complete 20-plant system. This is a target to test, not a validated selling price. We must cost the bill of materials, including controller, sensors, local storage/gateway if needed, enclosure, power components, assembly, packaging, warranty, distribution and taxes. Expansion modules should have transparent incremental pricing. Avoid mandatory cloud costs and recurring cloud subscriptions.
+
+### Unit economics
+Build a cost model before setting a final selling price. Separate component/BOM cost, assembly and test cost, packaging, freight, duties/taxes, channel margin, warranty/returns, support and payment/distribution fees. Calculate gross margin using realistic selling-channel assumptions. Compare prototype cost with repeat-production cost; do not treat a one-off retail component basket as a production BOM. Hardware discounts or low introductory margins should only be considered if the business has a credible, validated source of later revenue and sufficient cash to support it.
 
 ### Solar power
 Solar is the preferred power direction. Design work must account for panel size, battery capacity, charge controller, pump startup current, night operation, cloudy periods, seasonal sunlight, indoor/balcony shading and safe low-battery behavior. Solar-only operation cannot be assumed reliable in every global installation. The system should measure available energy and degrade safely; irrigation must not leave a pump running or promise water delivery when energy is insufficient. A solar-plus-battery design and optional USB/DC fallback should be evaluated.
@@ -74,6 +90,8 @@ Plant-care knowledge must be climate- and context-aware rather than assuming one
 - [ ] Define expansion modules, supported plant counts and prices up to 20 plants.
 - [ ] Verify local-only operation, offline behavior, local app/web access and secure remote access.
 - [ ] Verify that no plant data is transmitted externally by default.
+- [ ] Interview potential buyers to test willingness to pay for starter kits and expansion modules.
+- [ ] Build prototype and repeat-production unit economics, including warranty and support assumptions.
 - [ ] Create a global regulatory and localisation research checklist.
 
 ## Open decisions
@@ -82,3 +100,4 @@ Plant-care knowledge must be climate- and context-aware rather than assuming one
 - Which initial plant families and climate regions are supported at launch.
 - Which optional remote-access/notification services, if any, can be offered without mandatory cloud data storage.
 - Which commercial features belong in a separate product tier.
+- Which optional paid features customers would actually value and pay for.
