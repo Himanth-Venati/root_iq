@@ -7,10 +7,11 @@ Start here:
 4. [System architecture](architecture.md)
 5. [Hardware and edge architecture](hardware_architecture.md)
 6. [3-plant starter-kit hardware design proposal](hardware-design-starter-kit.md)
-7. [AI and data strategy](ai_strategy.md)
-8. [Safety and risk controls](safety.md)
-9. [Security and privacy](security.md)
-10. [Roadmap](roadmap.md)
-11. [Verification strategy](verification.md)
+7. [Software development plan](software-development-plan.md)
+8. [AI and data strategy](ai_strategy.md)
+9. [Safety and risk controls](safety.md)
+10. [Security and privacy](security.md)
+11. [Roadmap](roadmap.md)
+12. [Verification strategy](verification.md)
 
 Engineering decisions are recorded in [ADRs](adr/). Research claims and plant-care recommendations must include source, publication/update date, applicability, and confidence. Do not treat unsourced internet advice as validated agronomic guidance.
