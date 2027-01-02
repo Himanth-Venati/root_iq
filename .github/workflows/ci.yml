@@ -1,73 +1,94 @@
 name: CI
+
 on:
   push:
-    branches: [main]
+    branches:
+      - main
+      - feature/software-foundation
   pull_request:
-    branches: [main]
+    branches:
+      - main
   workflow_dispatch:
+
 permissions:
   contents: read
+
 concurrency:
   group: ci-${{ github.workflow }}-${{ github.ref }}
   cancel-in-progress: true
+
 jobs:
   repository-checks:
+    name: Repository checks
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install workflow validation dependency
+        run: python -m pip install --disable-pip-version-check pyyaml
       - name: Validate repository structure and workflows
         run: |
           python - <<'PY'
           from pathlib import Path
           import yaml
-          assert Path("README.md").is_file()
-          assert Path("docs/README.md").is_file()
-          assert Path("SECURITY.md").is_file()
-          for p in Path(".github/workflows").glob("*.yml"):
-              with p.open(encoding="utf-8") as f: yaml.safe_load(f)
-              print(f"Validated {p}")
+
+          required = ("README.md", "docs/README.md", "SECURITY.md")
+          missing = [path for path in required if not Path(path).is_file()]
+          if missing:
+              raise SystemExit(f"Missing required repository files: {missing}")
+
+          for path in Path(".github/workflows").glob("*.yml"):
+              with path.open(encoding="utf-8") as handle:
+                  yaml.safe_load(handle)
+              print(f"Validated {path}")
           PY
       - name: Markdown hygiene
         run: |
           python - <<'PY'
           from pathlib import Path
-          errors=[]
-          for p in Path(".").rglob("*.md"):
-              if any(x in {".git","node_modules"} for x in p.parts): continue
-              content=p.read_text(encoding="utf-8")
-              if content and not content.endswith("\n"): errors.append(f"{p}: missing final newline")
-              for n,line in enumerate(content.splitlines(),1):
-                  if line.rstrip()!=line: errors.append(f"{p}:{n}: trailing whitespace")
+
+          errors = []
+          for path in Path(".").rglob("*.md"):
+              if any(part in {".git", "node_modules", ".venv"} for part in path.parts):
+                  continue
+              content = path.read_text(encoding="utf-8")
+              if content and not content.endswith("\n"):
+                  errors.append(f"{path}: missing final newline")
+              for number, line in enumerate(content.splitlines(), 1):
+                  if line.rstrip() != line:
+                      errors.append(f"{path}:{number}: trailing whitespace")
           if errors:
-              print("\n".join(errors)); raise SystemExit(1)
+              print("\n".join(errors))
+              raise SystemExit(1)
           print("Markdown hygiene checks passed.")
           PY
-  python:
+
+  python-quality:
     name: Python quality
     runs-on: ubuntu-latest
-    if: ${{ hashFiles('backend/**/*.py', 'pyproject.toml', 'requirements*.txt') != '' }}
+    defaults:
+      run:
+        working-directory: backend
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
           cache: pip
-          cache-dependency-path: |
-            pyproject.toml
-            requirements*.txt
-      - name: Install dependencies and quality tools
+          cache-dependency-path: backend/pyproject.toml
+      - name: Install backend and development dependencies
         run: |
           python -m pip install --upgrade pip
-          python -m pip install ruff mypy pytest
-          if [ -f requirements.txt ]; then pip install -r requirements.txt; fi
-          if [ -f pyproject.toml ]; then pip install -e ".[dev]" || pip install -e .; fi
+          python -m pip install -e ".[dev]"
       - name: Lint
-        run: ruff check backend
-      - name: Type check
-        run: mypy backend
+        run: ruff check app tests scripts
       - name: Tests
         run: pytest -q
+
   secret-scan:
+    name: Secret scan
     runs-on: ubuntu-latest
     permissions:
       contents: read

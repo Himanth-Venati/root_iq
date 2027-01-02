@@ -20,7 +20,7 @@ Plant identification and diagnosis are assistive capabilities, not guarantees. U
 
 ## MVP: prove reliable care before adding complexity
 
-The first prototype targets **5–20 plants** in a home/balcony environment.
+The starter kit targets **3 plants**, with modular expansion toward **20 plants**.
 
 1. Register a plant and its pot/zone, with a confidence-aware plant identity.
 2. Store care requirements with sources, uncertainty, and environmental context.
@@ -68,7 +68,7 @@ Choices are provisional and will be validated through prototypes and decision re
 
 - `docs/`: product definition, requirements, architecture, safety, security, roadmap.
 - `research/`: market, plant-care evidence, sensors, competitors.
-- `backend/`: planned API service.
+- `backend/`: initial FastAPI plant and telemetry API, tests, and sensor simulator.
 - `firmware/`: planned ESP32 firmware.
 - `frontend/`: planned web dashboard.
 - `ai/`: datasets, evaluation, and model experiments.
@@ -76,13 +76,13 @@ Choices are provisional and will be validated through prototypes and decision re
 - `planning/`: milestones, decisions, experiments.
 - `.github/`: workflows, issue and PR templates.
 
-See [the documentation index](docs/README.md) to get started.
+See [the documentation index](docs/README.md) and [software development plan](docs/software-development-plan.md) to get started.
 
 ## Development status
 
 <badge not available in GitHub markdown; see Actions for CI status>
 
-This repository is at the product-definition and prototype-planning stage. No production-ready hardware, model, or deployed service is claimed.
+The initial backend API and simulated telemetry path are under development on the `feature/software-foundation` branch. Hardware has not been purchased; no production-ready hardware, model, or deployed service is claimed.
 
 ## Engineering principles
 
